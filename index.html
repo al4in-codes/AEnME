@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Metallogene &amp; Artificial Enzyme Engineering</title>
+<meta name="claude:search" content="Interactive scientific exhibition about metallogene and artificial enzyme engineering: ferrocene, green hydrogen, carbon capture, biomass upcycling and biomedicine. Scroll-driven, claymorphic, with light, dark and ultra 3D modes. Resembles an interactive science poster.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--navy:#143661;--cy:#32B8FF;--sky:#C5E9FF;--tq:#24C2C5;--ro:#526BFF;--vi:#241477;--sc:0deg;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);transition:background-color .8s,color .8s;overflow-x:hidden;line-height:1.55}
+body[data-t=light]{--bg:#d9f0ff;--card:rgba(255,255,255,.82);--ink:#143661;--mut:#3d5f8a;--sh:12px 14px 32px rgba(20,54,97,.16),-8px -8px 22px #fff;--ed:rgba(50,184,255,.4);--ob:.55}
+body[data-t=dark]{--bg:#050d1f;--card:rgba(18,38,76,.72);--ink:#e8f6ff;--mut:#9fc4e8;--sh:12px 14px 34px rgba(0,0,0,.55),inset 1px 1px 0 rgba(255,255,255,.1);--ed:rgba(50,184,255,.6);--ob:.4}
+body[data-t=ultra]{--bg:#0a0420;--card:rgba(45,22,120,.45);--ink:#fff;--mut:#dcd0ff;--sh:0 0 34px rgba(120,80,255,.55),inset 0 0 22px rgba(50,184,255,.25);--ed:#ff4df0;--ob:.8}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;filter:hue-rotate(var(--sc));transition:opacity .8s}
+body[data-t=ultra] .bg{animation:hue 9s linear infinite}@keyframes hue{to{filter:hue-rotate(360deg)}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--ob);animation:fl 22s ease-in-out infinite alternate;transition:opacity .8s}
+.o1{width:55vmax;height:55vmax;background:var(--cy);left:-15%;top:-10%}.o2{width:45vmax;height:45vmax;background:var(--tq);right:-10%;top:30%;animation-delay:-6s}
+.o3{width:50vmax;height:50vmax;background:var(--ro);left:20%;bottom:-25%;animation-delay:-12s}.o4{width:40vmax;height:40vmax;background:var(--vi);right:15%;top:-20%;animation-delay:-3s}
+@keyframes fl{to{transform:translate(8vw,6vh) scale(1.2)}}
+canvas.pt{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+#ubg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s;width:100%;height:100%}body[data-t=ultra] #ubg{opacity:.55}
+.ov{position:fixed;inset:0;z-index:100;pointer-events:none}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--cy),var(--tq),var(--ro));box-shadow:0 0 12px var(--cy);z-index:60}
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;z-index:50;pointer-events:none}
+.pill{pointer-events:auto;display:flex;gap:4px;padding:5px;border-radius:30px;background:var(--card);box-shadow:var(--sh);backdrop-filter:blur(14px)}
+.pill button,.nav button,.btn{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer}
+.pill button{width:38px;height:38px;border-radius:50%;font-size:17px;transition:transform .6s cubic-bezier(.3,1.6,.5,1),background .3s}
+.pill button.on{background:linear-gradient(135deg,var(--cy),var(--ro));color:#fff;transform:rotate(360deg) scale(1.08);box-shadow:0 0 16px var(--cy)}
+.pill button:hover{transform:scale(1.12)}
+section{position:relative;padding:90px 5vw 90px;max-width:1200px;margin:auto}
+h1,h2,h3{line-height:1.1;margin:.2em 0}h2{font-size:clamp(1.9rem,4.5vw,3.2rem)}
+.kick{letter-spacing:.3em;font-size:.75rem;color:var(--cy);font-weight:700}
+p{color:var(--mut);max-width:62ch}.grad{background:linear-gradient(90deg,var(--cy),var(--tq),var(--ro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--sh);border:1px solid var(--ed);backdrop-filter:blur(14px);transition:background .8s,box-shadow .8s,border-color .8s,transform .3s;position:relative}
+body[data-t=ultra] .card{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:flt 6s ease-in-out infinite alternate}
+@keyframes flt{to{translate:0 -8px}}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.btn{padding:14px 28px;border-radius:30px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--cy),var(--ro));box-shadow:0 8px 24px rgba(50,184,255,.5);transition:transform .3s;animation:pu 2.4s infinite}
+@keyframes pu{50%{box-shadow:0 8px 40px rgba(50,184,255,.95)}}.btn:hover{transform:scale(1.07)}
+.chip{padding:8px 14px;border-radius:20px;background:var(--card);box-shadow:var(--sh);border:1px solid var(--ed);font:inherit;color:var(--ink);cursor:pointer;margin:4px;transition:.3s}
+.chip.on,.chip:hover{background:linear-gradient(135deg,var(--cy),var(--tq));color:#fff;transform:translateY(-3px)}
+.info{min-height:3.4em;padding:12px 14px;border-radius:16px;background:rgba(50,184,255,.12);font-size:.92rem;margin-top:10px}
+.eq{font-size:clamp(1.5rem,5vw,3rem);font-weight:800;text-align:center;padding:14px;margin:14px 0}
+svg{max-width:100%;height:auto;overflow:visible}svg [data-info]{cursor:pointer}
+svg [data-info]:hover{filter:drop-shadow(0 0 8px var(--cy))}
+.t{border-bottom:1px dotted var(--cy);cursor:help;position:relative}.t:hover::after,.t:focus::after{content:attr(data-tip);position:absolute;left:0;top:115%;width:220px;padding:8px 10px;border-radius:12px;background:var(--navy);color:#fff;font-size:.8rem;z-index:20;box-shadow:0 6px 20px #0006}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:110px}
+#hero h1{font-size:clamp(2.6rem,9vw,6.5rem);letter-spacing:.02em}#hero h1 span.l{display:inline-block;opacity:0;transform:translateY(60px) rotateX(80deg);animation:lt .9s forwards cubic-bezier(.2,.9,.2,1)}
+@keyframes lt{to{opacity:1;transform:none}}.sub2{font-size:clamp(1.1rem,3vw,1.9rem);font-weight:700;margin:0}
+#hc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
+.logos{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:94%;margin:0 auto;opacity:0;animation:lt 1.2s 1.4s forwards}.logos img{height:clamp(110px,22vw,190px);width:auto;max-width:44vw;object-fit:contain;background:#fff;border-radius:22px;padding:10px;box-shadow:var(--sh);transition:transform .4s}.logos img:hover{transform:scale(1.06)}
+.pres{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.pres span{padding:6px 14px;border-radius:20px;background:var(--card);box-shadow:var(--sh);font-size:.9rem}
+.sc{margin-top:30px;animation:bn 1.6s infinite;font-size:1.6rem;color:var(--cy)}@keyframes bn{50%{transform:translateY(12px)}}
+.spin{animation:wob 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes wob{50%{transform:scaleX(.82)}}
+.puls{animation:pl 2s infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{transform:scale(1.25)}}
+.hy .m{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}.hy .h{transition:transform 1.4s}.hy .pr{opacity:0;transition:opacity 1s}
+.hy.s1 .m,.hy.s2 .m{transform:translateY(105px)}.hy.s2 .h1{transform:translate(-14px,10px)}.hy.s2 .h2{transform:translate(14px,10px)}
+.hy.s3 .m{transform:translateY(55px)}.hy.s3 .h1{transform:translate(8px,-130px)}.hy.s3 .h2{transform:translate(-8px,-130px)}.hy.s3 .pr{opacity:1}
+.fg{animation:dr 5s linear infinite}.fg:nth-child(2){animation-delay:-1.6s}.fg:nth-child(3){animation-delay:-3.2s}@keyframes dr{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(120px);opacity:0}}
+.pdt{animation:rs 4s linear infinite}.pdt:nth-child(odd){animation-delay:-2s}@keyframes rs{0%{transform:translateX(0);opacity:0}30%{opacity:1}100%{transform:translateX(60px);opacity:0}}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}.node{padding:14px 18px;border-radius:20px;background:var(--card);box-shadow:var(--sh);text-align:center;font-weight:700}
+.arr{font-size:2rem;color:var(--cy);animation:ar 1.5s infinite}@keyframes ar{50%{transform:translateX(8px)}}
+#cat{cursor:pointer;background:linear-gradient(135deg,#ff9a3c,#32B8FF)!important;color:#fff;animation:pl 2s infinite}
+.prods{max-height:0;overflow:hidden;opacity:0;transition:.8s;text-align:center}.prods.on{max-height:300px;opacity:1;margin-top:14px}
+.dye{fill:#ff8a3c;transition:fill 2s,opacity 2.5s}.go .dye{fill:#32B8FF;opacity:.25}
+.dt{max-height:0;overflow:hidden;transition:max-height .6s;font-size:.92rem}.card.open .dt{max-height:260px;margin-top:10px}
+.fl{animation:flt 4s ease-in-out infinite alternate}
+.strip{display:flex;gap:18px;overflow-x:auto;padding:20px 6px 30px;scroll-snap-type:x mandatory}.ic{flex:0 0 240px;scroll-snap-align:center;cursor:pointer;text-align:center}
+.ic:hover{box-shadow:0 0 40px var(--cy),var(--sh);transform:translateY(-8px)}.ic h3{font-size:1.15rem}.ic .d{max-height:0;overflow:hidden;transition:.5s;opacity:0}.ic:hover .d,.ic.open .d{max-height:90px;opacity:1}
+.sdg{display:inline-block;padding:3px 12px;border-radius:12px;background:linear-gradient(135deg,var(--tq),var(--ro));color:#fff;font-weight:700;font-size:.8rem}
+.tl{position:relative;display:flex;gap:16px;overflow-x:auto;padding:30px 4px}.tl::before{content:"";position:absolute;top:60px;left:0;right:0;height:4px;background:rgba(50,184,255,.2)}
+.tlp{position:absolute;top:60px;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--cy),var(--tq));box-shadow:0 0 14px var(--cy)}.st{flex:0 0 220px;cursor:pointer}.st .big{font-size:2rem}
+.pc li{margin:10px 0;list-style:none;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06)}.pro li::before{content:"✔ ";color:#2ecc71}.con li::before{content:"▲ ";color:#ff9a3c}.pro{border-top:4px solid #2ecc71}.con{border-top:4px solid #ff9a3c}
+.nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;max-width:94vw;display:flex;gap:2px;padding:6px;border-radius:34px;background:var(--card);box-shadow:var(--sh),0 0 24px rgba(50,184,255,.3);backdrop-filter:blur(18px);z-index:50;overflow-x:auto;scrollbar-width:none}
+.nav button{position:relative;z-index:1;padding:8px 12px;border-radius:26px;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;transition:transform .3s,color .3s}.nav button b{font-size:1.1rem}
+.nav button:hover{transform:scale(1.1)}.nav button.on{color:#fff}.nav button.on b{animation:rt .6s}@keyframes rt{from{transform:rotate(-180deg) scale(.4)}}
+.ind{position:absolute;top:6px;bottom:6px;border-radius:26px;background:linear-gradient(135deg,var(--cy),var(--ro));box-shadow:0 0 18px var(--cy);transition:left .5s cubic-bezier(.3,1.4,.5,1),width .5s}
+#up{position:fixed;right:14px;bottom:100px;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:var(--sh);cursor:pointer;z-index:50;font-size:1.2rem;opacity:0;pointer-events:none;transition:.4s}#up.on{opacity:1;pointer-events:auto}
+canvas.mv{width:100%;aspect-ratio:16/10;border-radius:20px;background:rgba(0,0,0,.18);cursor:grab;touch-action:pan-y}
+footer{text-align:center;padding:60px 5vw 140px}
+body.pres section{min-height:100vh;display:flex;flex-direction:column;justify-content:center}body.pres h2{font-size:clamp(2.6rem,6vw,5rem)}body.pres p,body.pres .info{font-size:1.4rem;max-width:80ch}
+@media(max-width:600px){section{padding:70px 16px}.nav button{min-width:56px;padding:8px 8px}.top .pill:last-child button:nth-child(n+2){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;scroll-behavior:auto!important}}
+</style></head>
+<body data-t="light">
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div>
+<canvas class="pt" id="pt"></canvas><canvas id="ubg"></canvas><div id="prog"></div>
+<div class="top"><div class="pill" id="themes" role="group" aria-label="Theme"><button data-t="light" class="on" title="Light mode">☀</button><button data-t="dark" title="Dark mode">☾</button><button data-t="ultra" title="Ultra mode">✦</button></div>
+<div class="pill"><button id="pm" title="Presentation mode (arrow keys)">▣</button></div></div>
+
+<section id="intro"><div id="hero" style="margin:-90px -5vw 0;padding:110px 5vw 60px;width:calc(100% + 10vw)"><canvas id="hc"></canvas>
+<div class="kick">AN INTERACTIVE SCIENTIFIC EXPERIENCE</div>
+<h1 id="ht"></h1>
+<p class="sub2 grad">Accelerating solutions for clean energy, biomedicine and environmental protection.</p>
+<p style="margin:10px auto"><i>Engineering Catalysts. Mimicking Nature. Transforming the Future.</i></p>
+<div class="logos"><img src="assets/iem-logo.jpg" alt="IEM — Institute of Engineering &amp; Management"><img src="assets/uem-logo.jpg" alt="UEM — University of Engineering &amp; Management"></div>
+<div class="pres"><span>Beer Majumder</span><span>Atharv Singh</span><span>Deeptanshu Biswas</span><span>Rupsa Tat</span><span>Shivangi Bhattacharya</span></div>
+<button class="btn" data-go="fund">Explore the Research</button><div class="sc">⌄</div></div></section>
+
+<section id="fund"><div class="kick">01 · FUNDAMENTALS</div><h2 class="rv">From <span class="grad">Metallocene</span> to Artificial Enzyme</h2>
+<div class="grid">
+<div class="card rv"><h3>Metallocene</h3><p>A <span class="t" tabindex="0" data-tip="An organometallic compound: a metal bonded to carbon-based ligands.">metallocene</span> is a metal atom held between two cyclopentadienyl (Cp) rings. Ferrocene is the archetype.</p>
+<svg viewBox="0 0 200 200" width="100%" height="230" data-rot><g class="spin"><ellipse cx="100" cy="55" rx="62" ry="16" fill="rgba(36,194,197,.18)" stroke="#24C2C5" stroke-width="3" data-info="Upper Cp ring: cyclopentadienyl (C₅H₅) ligand bound to the metal through its π-system."/><ellipse cx="100" cy="145" rx="62" ry="16" fill="rgba(36,194,197,.18)" stroke="#24C2C5" stroke-width="3" data-info="Lower Cp ring: the second cyclopentadienyl ligand — together they sandwich the metal."/>
+<g fill="#C5E9FF"><circle cx="45" cy="55" r="6"/><circle cx="75" cy="42" r="6"/><circle cx="125" cy="42" r="6"/><circle cx="155" cy="55" r="6"/><circle cx="100" cy="71" r="6"/><circle cx="45" cy="145" r="6"/><circle cx="75" cy="158" r="6"/><circle cx="125" cy="158" r="6"/><circle cx="155" cy="145" r="6"/><circle cx="100" cy="129" r="6"/></g>
+<line x1="100" y1="71" x2="100" y2="129" stroke="#32B8FF" stroke-width="2" stroke-dasharray="4"/></g>
+<circle class="puls" cx="100" cy="100" r="17" fill="#ff9a3c" data-info="Metal centre (Fe in ferrocene): the active site that sets the redox and catalytic behaviour."/></svg>
+<div class="info">Hover or tap the metal centre and rings. Drag the molecule to rotate it.</div></div>
+<div class="card rv"><h3>Artificial Enzyme</h3><p>A synthetic metal site inside a protein, polymer or framework that mimics natural catalysis.</p>
+<svg viewBox="0 0 200 200" width="100%" height="230"><path class="fl" d="M30 110C20 50 90 20 140 40s50 70 20 110-100 40-130-40z" fill="rgba(82,107,255,.2)" stroke="#526BFF" stroke-width="3" data-info="Scaffold: the protein, polymer or framework that shapes the pocket around the metal."/>
+<g stroke="#C5E9FF" stroke-width="2" opacity=".8"><line x1="100" y1="95" x2="60" y2="70"/><line x1="100" y1="95" x2="145" y2="75"/><line x1="100" y1="95" x2="70" y2="130"/><line x1="100" y1="95" x2="140" y2="125"/></g>
+<g fill="#24C2C5" data-info="Ligands: donor groups that hold the metal and tune activity and selectivity."><circle cx="60" cy="70" r="8"/><circle cx="145" cy="75" r="8"/><circle cx="70" cy="130" r="8"/><circle cx="140" cy="125" r="8"/></g>
+<circle class="puls" cx="100" cy="95" r="16" fill="#ff9a3c" data-info="Active metal centre: a synthetic metal site that mimics natural catalysis."/></svg>
+<div class="info">Hover or tap the metal centre, ligands and framework.</div></div></div>
+<div class="card rv" style="margin-top:22px"><h3>Design Logic</h3><div id="lg" style="text-align:center"></div><div class="info" id="lgi">Select a stage.</div><p style="margin:10px auto 0;text-align:center"><b>Tuning each layer sets activity, selectivity and stability.</b></p></div></section>
+
+<section id="h2s"><div class="kick">02 · APPLICATION ZONE I</div><h2 class="rv">Clean Energy and <span class="grad">Green Hydrogen</span></h2>
+<div class="card eq rv">2H₂O → 2H₂ + O₂</div>
+<p class="rv">Metallocene-derived and Cp*-metal catalysts and hydrogenase-inspired models lower the energy barrier for splitting water into green hydrogen and oxygen with renewable electricity.</p>
+<div class="card rv"><svg class="hy s1" id="hy" viewBox="0 0 320 230" width="100%" style="max-height:340px">
+<g class="puls"><circle cx="36" cy="30" r="16" fill="#ffd34d"/></g><text x="60" y="26" fill="currentColor" font-size="11">Renewable energy ⚡</text><path d="M36 50v40" stroke="#ffd34d" stroke-width="3" stroke-dasharray="5"/>
+<rect x="50" y="178" width="230" height="16" rx="8" fill="#32B8FF" data-info="Catalyst surface: metallocene-derived / Cp*-metal sites bind water and lower the energy barrier."/>
+<g transform="translate(120 40)"><g class="m"><circle class="o" r="11" fill="#ff5a6e" data-info="Oxygen atom of a water molecule."/><circle class="h h1" cx="-13" cy="11" r="7" fill="#fff" data-info="Hydrogen atom — becomes H₂."/><circle class="h h2" cx="13" cy="11" r="7" fill="#fff" data-info="Hydrogen atom — becomes H₂."/></g></g>
+<g transform="translate(210 40)"><g class="m"><circle class="o" r="11" fill="#ff5a6e" data-info="Oxygen atom of a water molecule."/><circle class="h h1" cx="-13" cy="11" r="7" fill="#fff" data-info="Hydrogen atom — becomes H₂."/><circle class="h h2" cx="13" cy="11" r="7" fill="#fff" data-info="Hydrogen atom — becomes H₂."/></g></g>
+<g class="pr" fill="currentColor" font-size="13" font-weight="700"><text x="105" y="60">H₂ ↑</text><text x="195" y="60">H₂ ↑</text><text x="150" y="150">O₂ ↑</text></g></svg>
+<div style="text-align:center" id="hst"></div><div class="info" id="hyi"></div></div></section>
+
+<section id="co2s"><div class="kick">03 · APPLICATION ZONE II</div><h2 class="rv">Carbon Capture and <span class="grad">Artificial Photosynthesis</span></h2>
+<div class="card eq rv">CO₂ + 2H⁺ + 2e⁻ → CO + H₂O</div>
+<p class="rv">CO₂ from flue gas or air is fed to engineered catalytic systems whose adjacent metal atoms coordinate and activate it, giving CO, methanol and other carbon-based products.</p>
+<div class="card rv"><svg viewBox="0 0 340 170" width="100%" style="max-height:300px"><text x="6" y="16" fill="currentColor" font-size="11">Flue gas / air →</text>
+<g transform="translate(20 0)"><g class="fg" transform="translate(0 40)"><circle r="8" fill="#9aa8c0"/><circle cx="-12" r="6" fill="#ff5a6e"/><circle cx="12" r="6" fill="#ff5a6e"/></g></g><g transform="translate(20 0)"><g class="fg" transform="translate(0 85)"><circle r="8" fill="#9aa8c0"/><circle cx="-12" r="6" fill="#ff5a6e"/><circle cx="12" r="6" fill="#ff5a6e"/></g></g><g transform="translate(20 0)"><g class="fg" transform="translate(0 130)"><circle r="8" fill="#9aa8c0"/><circle cx="-12" r="6" fill="#ff5a6e"/><circle cx="12" r="6" fill="#ff5a6e"/></g></g>
+<g data-info="M₁–M₂ bimetallic active site: two adjacent metal atoms coordinate and activate CO₂ together."><line x1="150" y1="85" x2="195" y2="85" stroke="#C5E9FF" stroke-width="5"/><circle class="puls" cx="150" cy="85" r="20" fill="#526BFF"/><circle class="puls" cx="195" cy="85" r="20" fill="#24C2C5"/><text x="141" y="89" fill="#fff" font-size="11">M₁</text><text x="186" y="89" fill="#fff" font-size="11">M₂</text></g>
+<g fill="#32B8FF"><circle class="pdt" cx="225" cy="70" r="5"/><circle class="pdt" cx="225" cy="100" r="5"/><circle class="pdt" cx="225" cy="85" r="5"/></g><text x="290" y="89" fill="currentColor" font-weight="700" font-size="14">CO · fuels</text></svg>
+<div class="info" id="coi">Click the M₁–M₂ site, then pick a product below.</div><div style="text-align:center" id="cop"></div></div></section>
+
+<section id="bio"><div class="kick">04 · APPLICATION ZONE III</div><h2 class="rv">Biomass Upcycling and <span class="grad">Environmental Protection</span></h2>
+<p class="rv">Fe- and Cu-based enzyme-mimetic catalysts depolymerise lignin and oxidise sugars to chemicals such as 5-HMF and vanillin, and activate H₂O₂ to break down dyes and phenolic pollutants in water.</p>
+<div class="grid"><div class="card rv"><h3>Biomass → Platform Chemicals</h3><div class="flow"><div class="node">BIOMASS<br><small>Lignin · Cellulose</small></div><span class="arr">→</span><button class="node btn" id="cat">Fe / Cu<br>CATALYST</button><span class="arr">→</span><div class="node">PLATFORM<br>CHEMICALS</div></div>
+<div class="prods" id="prods"><span class="chip">5-HMF</span><span class="chip">Vanillin</span><span class="chip">FDCA</span><div class="info">Click the catalyst: lignin is depolymerised and sugars are oxidised into 5-HMF, vanillin and FDCA.</div></div><p style="margin-top:12px">Click the glowing catalyst centre to follow the transformation.</p></div>
+<div class="card rv" id="wc"><h3>Cleaner Water</h3><svg viewBox="0 0 300 130" width="100%"><rect x="4" y="10" width="292" height="115" rx="18" fill="rgba(50,184,255,.25)" stroke="#32B8FF"/><g id="dots"></g><text x="14" y="30" font-size="11" fill="currentColor">Dyes &amp; phenols</text></svg>
+<button class="chip" id="h2o2">Add H₂O₂ + Fe/Cu catalyst</button><div class="info" id="wi">Pollutants are degraded under mild conditions.</div></div></div></section>
+
+<section id="med"><div class="kick">05 · APPLICATION ZONE IV</div><h2 class="rv">Biomedicine and <span class="grad">Cell-Free Biocatalysts</span></h2>
+<div class="card eq rv" style="font-size:1.8rem">Selective, mild, cell-free</div>
+<p class="rv">Ferrocene-based drug candidates and enzyme-mimetic nanomaterials open new therapies, while artificial metalloenzymes catalyse selective synthesis and sensing without living cells.</p>
+<div class="grid" id="medg">
+<div class="card rv" tabindex="0"><h3>A. Metallodrugs</h3><svg class="fl" viewBox="0 0 120 80" width="100%" height="110"><ellipse cx="45" cy="25" rx="28" ry="8" fill="none" stroke="#24C2C5" stroke-width="3"/><ellipse cx="45" cy="55" rx="28" ry="8" fill="none" stroke="#24C2C5" stroke-width="3"/><circle cx="45" cy="40" r="9" fill="#ff9a3c"/><path d="M75 40h25" stroke="#32B8FF" stroke-width="4"/><circle cx="105" cy="40" r="9" fill="#526BFF"/></svg><p>Ferrocene-based drug candidate.</p><div class="dt">Ferrocene units can be built into drug candidates, bringing organometallic chemistry into medicinal chemistry as a source of new therapies.</div></div>
+<div class="card rv" tabindex="0"><h3>B. Artificial Enzyme</h3><svg class="fl" viewBox="0 0 120 80" width="100%" height="110"><path d="M15 45C5 15 50 5 80 15s30 40 5 58S25 75 15 45z" fill="rgba(82,107,255,.25)" stroke="#526BFF" stroke-width="3"/><circle class="puls" cx="55" cy="40" r="10" fill="#ff9a3c"/><text x="43" y="44" font-size="9" fill="#fff">Rh</text></svg><p>Protein-templated CpRh catalyst.</p><div class="dt">A CpRh catalyst held inside a protein pocket: the scaffold steers the metal site towards selective synthesis.</div></div>
+<div class="card rv" tabindex="0"><h3>C. Cell-Free Cascade</h3><svg class="fl" viewBox="0 0 120 80" width="100%" height="110"><path d="M35 8v25L18 68a6 6 0 005 9h50a6 6 0 005-9L61 33V8z" fill="rgba(36,194,197,.25)" stroke="#24C2C5" stroke-width="3"/><text x="28" y="62" font-size="11" fill="currentColor">A→B→P</text></svg><p>A → B → product, in one vessel.</p><div class="dt">Artificial metalloenzymes run sequential steps for selective synthesis and sensing — no living cells are required.</div></div></div></section>
+
+<section id="impact"><div class="kick">06 · IMPACT</div><h2 class="rv">Five Major <span class="grad">Outcomes</span></h2><div class="strip" id="strip"></div></section>
+
+<section id="process"><div class="kick">07 · DEPLOYMENT</div><h2 class="rv">Deployment of the Process</h2>
+<div class="tl" id="tl"><div class="tlp" id="tlp"></div></div>
+<div class="grid" style="margin-top:30px"><div class="card pc pro rv"><h3>Advantages</h3><ul style="padding:0"><li class="rv">Tunable activity and selectivity.</li><li class="rv">Mild temperature and pressure.</li><li class="rv">Earth-abundant Fe, Co, Ni or Cu.</li><li class="rv">Clear sites ease mechanism study.</li></ul></div>
+<div class="card pc con rv"><h3>Disadvantages</h3><ul style="padding:0"><li class="rv">Ligands can oxidise or degrade.</li><li class="rv">Some systems rely on Ir or Ru.</li><li class="rv">Multistep ligand synthesis adds cost.</li><li class="rv">Leaching and toxicity need checks.</li></ul></div></div></section>
+
+<section id="research"><div class="kick">08 · RESEARCH</div><h2 class="rv">Core Effect on Further <span class="grad">Chemistry Research</span></h2>
+<div class="grid"><div class="card rv"><svg viewBox="0 0 300 260" width="100%" id="net"></svg><div class="info" id="ni">Hover a node to see its link to the core.</div></div>
+<div class="card rv"><h3>Molecular Playground</h3><canvas class="mv" id="mv"></canvas><div style="text-align:center" id="mvb"></div><small>Drag to rotate · simplified representations</small></div></div>
+<div class="card rv" style="margin-top:22px"><h3>References</h3><p>Journal of the American Chemical Society (JACS) · Angewandte Chemie International Edition · ChemBioChem (Wiley-VCH)</p></div></section>
+
+<footer><div class="logos"><img src="assets/iem-logo.jpg" alt="IEM — Institute of Engineering &amp; Management"><img src="assets/uem-logo.jpg" alt="UEM — University of Engineering &amp; Management"></div><p style="margin:18px auto"><b>Metallogene &amp; Artificial Enzyme Engineering</b><br>Beer Majumder · Atharv Singh · Deeptanshu Biswas · Rupsa Tat · Shivangi Bhattacharya</p></footer>
+<button id="up" title="Back to top">↑</button><nav class="nav" id="nav"><i class="ind"></i></nav>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body;
+// hero title
+let d=0;$('#ht').innerHTML=['METALLOGENE','& ARTIFICIAL ENZYME ENGINEERING'].map(w=>w.split(' ').map(x=>`<span style="white-space:nowrap">${x.split('').map(c=>`<span class="l" style="animation-delay:${(d++)*.04}s">${c}</span>`).join('')}</span>`).join(' ')).join('<br>');
+// themes with circular reveal
+const BG={light:'#d9f0ff',dark:'#050d1f',ultra:'linear-gradient(135deg,#241477,#32B8FF,#ff4df0)'};
+function setT(t,x,y){if(B.dataset.t==t)return;$$('#themes button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+const o=document.createElement('div');o.className='ov';o.style.background=BG[t];B.append(o);
+o.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150vmax at ${x}px ${y}px)`}],{duration:750,easing:'ease-in'}).onfinish=()=>{B.dataset.t=t;o.animate([{opacity:1},{opacity:0}],{duration:600}).onfinish=()=>o.remove()}}
+$$('#themes button').forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect();setT(b.dataset.t,r.left+r.width/2,r.top+r.height/2)});
+// reveal, info, chips
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+document.addEventListener('click',e=>{const i=e.target.closest('[data-info]');if(i){const c=i.closest('.card,section');const n=c&&c.querySelector('.info');if(n)n.textContent=i.dataset.info}
+const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const m=e.target.closest('#medg .card');if(m)m.classList.toggle('open')});
+document.addEventListener('mouseover',e=>{const i=e.target.closest('[data-info]');if(i){const n=i.closest('.card').querySelector('.info');if(n)n.textContent=i.dataset.info}});
+const go=id=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
+// design logic
+const LG=[['METAL','The redox-active centre (Fe, Co, Ni, Cu…) where the chemistry happens.'],['LIGAND','Groups around the metal that tune electronics, activity and selectivity.'],['SCAFFOLD','Protein, polymer or framework that shapes the pocket and protects the site.'],['MEDIUM','The environment (solvent, electrode, pH) that sets stability and operation.']];
+$('#lg').innerHTML=LG.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>${i<3?'<span class="arr">→</span>':''}`).join('');
+$('#lg').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#lg .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');$('#lgi').textContent=LG[b.dataset.i][1]};
+// hydrogen stages
+const HS=['Adsorption: water molecules approach and bind to the catalyst surface.','O–H splitting: the catalyst lowers the barrier and the O–H bonds break.','H₂ + O₂ release: hydrogen and oxygen products separate and leave the surface.'];
+$('#hst').innerHTML=['Adsorption','O–H splitting','H₂ + O₂ release'].map((s,i)=>`<button class="chip ${i?'':'on'}" data-s="${i+1}">${s}</button>`).join('');$('#hyi').textContent=HS[0];
+$('#hst').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#hst .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');$('#hy').setAttribute('class','hy s'+b.dataset.s);$('#hyi').textContent=HS[b.dataset.s-1]};
+// carbon products
+const P={CO:['CO — carbon monoxide','Direct two-electron product of CO₂ reduction, a useful carbon building block.'],CH3OH:['CH₃OH — methanol','Liquid carbon-based product usable as fuel or chemical.'],HCOOH:['HCOOH — formic acid','Carbon-based product, a chemical and hydrogen carrier.'],CH4:['CH₄ — methane','Fully reduced gaseous carbon fuel.']};
+$('#cop').innerHTML=Object.keys(P).map(k=>`<button class="chip" data-k="${k}">${P[k][0].split(' — ')[0]}</button>`).join('');
+$('#cop').onclick=e=>{const b=e.target.closest('.chip');if(b)$('#coi').innerHTML=`<b>${P[b.dataset.k][0]}</b> · ${P[b.dataset.k][1]}`};
+// biomass
+$('#cat').onclick=()=>$('#prods').classList.toggle('on');
+$('#dots').innerHTML=Array.from({length:26},(_,i)=>`<circle class="dye" cx="${30+(i*37)%250}" cy="${45+(i*23)%65}" r="${4+i%4}"/>`).join('');
+$('#h2o2').onclick=()=>{const g=$('#wc').classList.toggle('go');$('#wi').textContent=g?'Fe/Cu activates H₂O₂ and the dyes and phenols break down — leaving CO₂, H₂O and ions.':'Pollutants are degraded under mild conditions.'}
+// impact
+const IM=[['H₂ FROM WATER','Green fuel from renewable power.','SDG 7','⚡'],['CO₂ TO FUELS','Carbon capture becomes carbon use.','SDG 13','☁'],['BIOMASS TO VALUE','Waste upgraded into chemicals.','SDG 12','🌿'],['CLEANER WATER','Pollutants degraded under mild conditions.','SDG 6','💧'],['SMARTER MEDICINE','Metallodrugs and biocatalysts.','SDG 3','⚕']];
+$('#strip').innerHTML=IM.map(x=>`<div class="card ic rv"><div style="font-size:2.2rem">${x[3]}</div><h3>${x[0]}</h3><span class="sdg">${x[2]}</span><div class="d"><p>${x[1]}</p></div></div>`).join('');
+$('#strip').onclick=e=>{const c=e.target.closest('.ic');c&&c.classList.toggle('open')};$$('#strip .rv').forEach(e=>io.observe(e));
+// process
+const PS=[['DESIGN','DFT and machine learning pick metal, ligand and scaffold.','🧠'],['SYNTHESISE','Build the catalyst; confirm by NMR, XRD and XAS.','⚗'],['IMMOBILISE','Anchor on an electrode, MOF or protein support.','⚓'],['INTEGRATE','Electrolyser, photoreactor or flow cell.','🔌'],['SCALE & RECYCLE','Stability test, catalyst recovery, life-cycle review.','♻']];
+$('#tl').insertAdjacentHTML('beforeend',PS.map((s,i)=>`<div class="card st"><div class="big">${s[2]}</div><small>${'i,ii,iii,iv,v'.split(',')[i]}.</small><h3>${s[0]}</h3><div class="dt">${s[1]}</div></div>`).join(''));
+$('#tl').onclick=e=>{const c=e.target.closest('.st');c&&c.classList.toggle('open')};
+// research network
+const RN=['Bridges organometallic, bioinorganic and materials chemistry','Mechanism-guided design with in-situ spectroscopy and DFT','Machine learning screening of metal–ligand–scaffold space','Second-sphere engineering to mimic enzyme pockets','Hybrid chemo-enzymatic cascades for greener synthesis'];
+$('#net').innerHTML=RN.map((t,i)=>{const a=i*1.2566-1.57,x=150+105*Math.cos(a),y=125+95*Math.sin(a);return `<line x1="150" y1="125" x2="${x}" y2="${y}" stroke="#32B8FF" stroke-dasharray="4" opacity=".6"/><g data-info="${t}"><circle class="puls" cx="${x}" cy="${y}" r="20" fill="#526BFF"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="11">${i+1}</text></g>`}).join('')+'<circle cx="150" cy="125" r="30" fill="#24C2C5"/><text x="150" y="129" text-anchor="middle" font-size="10" fill="#fff">METALLO</text>';
+// molecules
+const R=1.2,ring=(y,o)=>[0,1,2,3,4].map(k=>[R*Math.cos(k*1.2566+o),y,R*Math.sin(k*1.2566+o)]);
+const MO={Ferrocene:{a:[['Fe',0,0,0],...ring(1.65,0).map(p=>['C',...p]),...ring(-1.65,.628).map(p=>['C',...p])],t:2.05},'H₂O':{a:[['O',0,0,0],['H',.76,.59,0],['H',-.76,.59,0]],t:1.2},'CO₂':{a:[['C',0,0,0],['O',1.16,0,0],['O',-1.16,0,0]],t:1.3},CO:{a:[['C',-.56,0,0],['O',.56,0,0]],t:1.3},'CH₄':{a:[['C',0,0,0],['H',.63,.63,.63],['H',-.63,-.63,.63],['H',-.63,.63,-.63],['H',.63,-.63,-.63]],t:1.2},'CH₃OH':{a:[['C',0,0,0],['O',1.4,0,0],['H',-.4,1,0],['H',-.4,-.5,.87],['H',-.4,-.5,-.87],['H',1.8,.9,0]],t:1.5}};
+const CL={C:'#9fb0cc',O:'#ff5a6e',H:'#ffffff',Fe:'#ff9a3c'};
+function drawMol(cv,m,st){const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio,2);if(cv.width!=w*dp){cv.width=w*dp;cv.height=h*dp}const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);
+const sc=Math.min(w,h)/(m===MO.Ferrocene?6:4.5),cy=Math.cos(st.y),sy=Math.sin(st.y),cx=Math.cos(st.x),sx=Math.sin(st.x);
+const P=m.a.map(a=>{let X=a[1]*cy+a[3]*sy,Z=-a[1]*sy+a[3]*cy,Y=a[2]*cx-Z*sx;Z=a[2]*sx+Z*cx;return{e:a[0],x:w/2+X*sc,y:h/2+Y*sc,z:Z}});
+x.strokeStyle='rgba(197,233,255,.7)';x.lineWidth=3;m.a.forEach((a,i)=>m.a.forEach((b,j)=>{if(j>i&&Math.hypot(a[1]-b[1],a[2]-b[2],a[3]-b[3])<m.t&&!(a[0]=='H'&&b[0]=='H')){x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}));
+P.sort((a,b)=>a.z-b.z).forEach(p=>{const r=(p.e=='H'?.28:p.e=='Fe'?.6:.42)*sc*(1+p.z*.05),g=x.createRadialGradient(p.x-r/3,p.y-r/3,r/6,p.x,p.y,r);g.addColorStop(0,'#fff');g.addColorStop(1,CL[p.e]);x.shadowColor=CL[p.e];x.shadowBlur=14;x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill()});x.shadowBlur=0}
+const mv={cv:$('#mv'),m:MO.Ferrocene,st:{x:.4,y:0},drag:0},hc={cv:$('#hc'),m:MO.Ferrocene,st:{x:.5,y:0}},ub={cv:$('#ubg'),m:MO.Ferrocene,st:{x:.3,y:0}};
+$('#mvb').innerHTML=Object.keys(MO).map((k,i)=>`<button class="chip ${i?'':'on'}">${k}</button>`).join('');
+$('#mvb').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#mvb .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');mv.m=MO[b.textContent]};
+let px;mv.cv.onpointerdown=e=>{mv.drag=1;px=[e.clientX,e.clientY];mv.cv.setPointerCapture(e.pointerId)};mv.cv.onpointerup=()=>mv.drag=0;
+mv.cv.onpointermove=e=>{if(mv.drag){mv.st.y+=(e.clientX-px[0])*.01;mv.st.x+=(e.clientY-px[1])*.01;px=[e.clientX,e.clientY]}};
+const vis=new Set();new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target))).observe(mv.cv);vis.add(hc.cv);
+const heroIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(hc.cv):vis.delete(hc.cv)));heroIO.observe($('#hero'));
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=innerWidth<700;
+// particles
+const pc=$('#pt'),px2=pc.getContext('2d');let PT=[];function rs(){pc.width=innerWidth;pc.height=innerHeight}rs();addEventListener('resize',rs);
+PT=Array.from({length:mob?28:70},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,vx:(Math.random()-.5)*.3,vy:-.1-Math.random()*.4}));
+(function loop(){requestAnimationFrame(loop);if(document.hidden)return;
+px2.clearRect(0,0,pc.width,pc.height);const u=B.dataset.t=='ultra';px2.fillStyle=u?'rgba(255,170,255,.8)':B.dataset.t=='dark'?'rgba(120,210,255,.7)':'rgba(50,184,255,.6)';
+PT.forEach(p=>{if(!rm){p.x+=p.vx*(u?3:1);p.y+=p.vy*(u?3:1)}if(p.y<-5)p.y=pc.height+5;if(p.x<0||p.x>pc.width)p.vx*=-1;px2.beginPath();px2.arc(p.x,p.y,p.r*(u?1.6:1),0,7);px2.fill()});
+if(!rm)[mv,hc,ub].forEach(o=>{if(o===ub?u:vis.has(o.cv)){if(!o.drag)o.st.y+=.008;drawMol(o.cv,o.m,o.st)}});
+document.documentElement.style.setProperty('--sc',(scrollY/Math.max(1,document.body.scrollHeight)*140)+'deg')})();
+// rotate drag for svg molecule
+$$('[data-rot]').forEach(s=>{let a=0,dn=0,x0;s.onpointerdown=e=>{dn=1;x0=e.clientX;s.setPointerCapture(e.pointerId)};s.onpointerup=()=>dn=0;s.onpointermove=e=>{if(dn){a+=(e.clientX-x0)*.5;x0=e.clientX;s.style.transform=`perspective(500px) rotateY(${a}deg)`}}});
+// ultra tilt
+addEventListener('pointermove',e=>{if(B.dataset.t!='ultra')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$$('.card').forEach(c=>{c.style.setProperty('--ry',x*8+'deg');c.style.setProperty('--rx',-y*8+'deg')})});
+// nav
+const NV=[['intro','Intro','◉'],['fund','Basics','⬡'],['h2s','Hydrogen','💧'],['co2s','Carbon','☁'],['bio','Biomass','🌿'],['med','Medicine','⚕'],['impact','Impact','✦'],['process','Process','⇢'],['research','Research','⌬']];
+const nv=$('#nav');nv.insertAdjacentHTML('beforeend',NV.map(n=>`<button data-id="${n[0]}" title="${n[1]}"><b>${n[2]}</b>${n[1]}</button>`).join(''));
+nv.onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.id)};
+function act(id){$$('#nav button').forEach(b=>{const on=b.dataset.id==id;b.classList.toggle('on',on);if(on){const i=$('.ind');i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}})}
+const so=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&act(e.target.id)),{rootMargin:'-45% 0px -50% 0px'});NV.forEach(n=>so.observe(document.getElementById(n[0])));act('intro');
+// progress, up, timeline
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=scrollY/h*100+'%';$('#up').classList.toggle('on',scrollY>600);
+const r=$('#tl').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(innerHeight*.6)));$('#tlp').style.width=p*$('#tl').scrollWidth+'px'},{passive:true});
+$('#up').onclick=()=>go('intro');
+// presentation mode
+$('#pm').onclick=()=>B.classList.toggle('pres');
+addEventListener('keydown',e=>{if(e.key=='Escape')B.classList.remove('pres');if(!B.classList.contains('pres'))return;const ids=NV.map(n=>n[0]);let i=ids.indexOf($('#nav .on').dataset.id);
+if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(ids[Math.min(8,i+1)])}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(ids[Math.max(0,i-1)])}});
+</script></body></html>
